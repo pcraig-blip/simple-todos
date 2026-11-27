@@ -1,24 +1,20 @@
-import { Head, usePage } from "@inertiajs/react"
+import { Head } from "@inertiajs/react"
 import { AppShell } from "@/components/AppShell"
+import { TodoList } from "@/components/TodoList"
 
-import type { PageProps } from "@/types/inertia"
+import type { Todo } from "@/types/inertia"
 
-export default function Dashboard() {
-  const { props } = usePage<PageProps>()
-  const user = props.current_user
-
+export default function Dashboard({ todos }: { todos: Todo[] }) {
   return (
     <>
-      <Head title="Home">
-        <meta name="description" content="Your account home." />
-        <meta property="og:title" content="Home" />
-        <meta property="og:description" content="Your account home." />
+      <Head title="My to-dos">
+        <meta name="description" content="Your to-do list." />
+        <meta property="og:title" content="My to-dos" />
+        <meta property="og:description" content="Your to-do list." />
       </Head>
       <AppShell>
-        <h1>Home</h1>
-        <p className="mt-2">
-          Welcome to your account{user?.email ? `, ${user.email}` : ""}.
-        </p>
+        <h1>My to-dos</h1>
+        <TodoList todos={todos} />
       </AppShell>
     </>
   )

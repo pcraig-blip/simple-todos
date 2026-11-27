@@ -1,0 +1,10 @@
+one:
+  user: one
+  title: First user's todo
+  description: Something to do
+  completed: false
+
+two:
+  user: two
+  title: Second user's todo
+  completed: true
